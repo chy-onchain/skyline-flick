@@ -46,8 +46,8 @@ The score formula makes the right behavior the winning behavior:
   gold ring around each orb makes that tradeoff visible at a glance.
 - Dead-center clicks earn a precision bonus, so spraying is suboptimal.
 - Streaks raise a multiplier (up to ×4), rewarding consistency.
-- A clean miss is a small penalty (−25) that keeps the streak, while a
-  decoy is a large one (−150) that breaks it — exactly the risk profile
+- A clean miss is a small penalty (−10) that keeps the streak, while a
+  decoy is a large one (−75) that breaks it — exactly the risk profile
   of real trigger discipline.
 
 The end screen turns the run into a scouting report on yourself:

@@ -27,7 +27,7 @@ is being played. A banner announces each phase and its one new rule:
 |---|---|---|---|
 | **Flick** | 0–20s | Flick aim | Glowing sky orbs appear; click them fast |
 | **Track** | 20–40s | Tracking | Orbs move; lead your clicks |
-| **Discipline** | 40–60s | Trigger discipline | Red spiked decoys appear — clicking one costs 150 points and breaks your streak |
+| **Discipline** | 40–60s | Trigger discipline | Red spiked decoys appear — clicking one costs 75 points and breaks your streak |
 | **Finale** | 60–75s | Speed under pressure | Smaller, faster orbs, decoys still live |
 
 Scoring rewards the skills a competitive player actually trains:
@@ -36,7 +36,7 @@ Scoring rewards the skills a competitive player actually trains:
   (the gold ring around each orb drains as it is about to expire).
 - **Precision:** up to +40 bonus for dead-center clicks.
 - **Consistency:** every 5-hit streak raises your multiplier, up to ×4.
-- **Restraint:** a clean miss costs 25; a decoy costs 150 and resets the streak.
+- **Restraint:** a clean miss costs 10; a decoy costs 75 and resets the streak.
 
 The score screen reports accuracy, average reaction time in milliseconds,
 orbs hit, and best streak, then awards a rank from **Rookie** to **Sky Ace**.
