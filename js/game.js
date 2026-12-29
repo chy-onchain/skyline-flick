@@ -24,10 +24,10 @@
   ];
 
   var RANKS = [
-    { min: 15000, title: 'SKY ACE' },
-    { min: 10000, title: 'SKY PRO' },
-    { min: 6000,  title: 'SHARPSHOOTER' },
-    { min: 3000,  title: 'CONTENDER' },
+    { min: 9000, title: 'SKY ACE' },
+    { min: 6500, title: 'SKY PRO' },
+    { min: 4000,  title: 'SHARPSHOOTER' },
+    { min: 2000,  title: 'CONTENDER' },
     { min: 0,     title: 'ROOKIE' }
   ];
 
@@ -429,9 +429,9 @@
         if (orb.decoy) {
           decoysHit++;
           streak = 0;
-          score = Math.max(0, score - 150);
+          score = Math.max(0, score - 75);
           burst(orb.x, orb.y, '#ff4655', 26);
-          floater(orb.x, orb.y - orb.r, 'DECOY −150', '#ff8a95', true);
+          floater(orb.x, orb.y - orb.r, 'DECOY −75', '#ff8a95', true);
           flash.className = 'on';
           setTimeout(function () { flash.className = 'off'; }, 90);
           if (!reducedMotion) shake = 9;
@@ -442,9 +442,9 @@
           bestStreak = Math.max(bestStreak, streak);
           var reactionMs = (elapsed - orb.bornAt) * 1000;
           reactionTotalMs += reactionMs;
-          var speedBonus = Math.round(100 * Math.max(0, 1 - (elapsed - orb.bornAt) / orb.life));
-          var centerBonus = Math.round(40 * Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / orb.r));
-          var gained = (100 + speedBonus + centerBonus) * multiplier();
+          var speedBonus = Math.round(25 * Math.max(0, 1 - (elapsed - orb.bornAt) / orb.life));
+          var centerBonus = Math.round(10 * Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / orb.r));
+          var gained = (25 + speedBonus + centerBonus) * multiplier();
           score += gained;
           burst(orb.x, orb.y, '#7ceaff', 22);
           burst(orb.x, orb.y, '#ffd166', 8);
@@ -456,8 +456,8 @@
       }
     }
     // Clean miss: small penalty, streak survives (only decoys break it).
-    score = Math.max(0, score - 25);
-    floater(p.x, p.y - 14, '−25', 'rgba(220,233,255,0.85)', false);
+    score = Math.max(0, score - 10);
+    floater(p.x, p.y - 14, '−10', 'rgba(220,233,255,0.85)', false);
     sfxMiss();
     updateHud();
   });
