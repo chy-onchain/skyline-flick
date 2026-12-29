@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Skyline Flick — 75-Second Booth Aim Challenge</title>
+<meta name="description" content="Skyline Flick is a 75-second, mouse-only event booth game that tests flick aim, tracking, trigger discipline, and speed under pressure.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="stage" aria-label="Skyline Flick game">
+  <canvas id="game" aria-label="Game play field. Click or tap the glowing sky orbs. Avoid the red spiked decoys."></canvas>
+
+  <!-- Heads-up display -->
+  <header id="hud" class="hidden" aria-live="off">
+    <div class="hud-block">
+      <span class="hud-label">Score</span>
+      <span id="hud-score" class="hud-value">0</span>
+    </div>
+    <div class="hud-block hud-center">
+      <span id="hud-phase" class="hud-phase">FLICK</span>
+      <div id="combo-track" aria-hidden="true"><div id="combo-fill"></div></div>
+      <span id="hud-streak" class="hud-sub">Streak 0 · ×1</span>
+    </div>
+    <div class="hud-block hud-right">
+      <span class="hud-label">Time</span>
+      <span id="hud-time" class="hud-value">75</span>
+    </div>
+  </header>
+  <div id="time-track" class="hidden" aria-hidden="true"><div id="time-fill"></div></div>
+
+  <!-- Phase banner -->
+  <div id="banner" class="hidden" aria-live="polite">
+    <div id="banner-title">FLICK</div>
+    <div id="banner-sub">Click the sky orbs. Fast.</div>
+  </div>
+
+  <!-- Booth controls -->
+  <nav id="controls" aria-label="Game controls">
+    <button id="btn-mute" type="button" aria-label="Mute sound" title="Sound on/off">🔊</button>
+    <button id="btn-fullscreen" type="button" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button>
+  </nav>
+
+  <!-- Attract / start screen -->
+  <section id="screen-start" class="screen">
+    <p class="eyebrow">75 SECONDS · MOUSE OR TOUCH · NO TUTORIAL NEEDED</p>
+    <h1>SKYLINE<br><span>FLICK</span></h1>
+    <p class="tagline">Flick. Track. Hold your fire. Then go faster.<br>
+      Four phases, one sky, zero mercy for decoys.</p>
+    <button id="btn-play" type="button" class="btn-primary pulse">▶&nbsp; TAP TO PLAY</button>
+    <div class="howto" aria-label="How to play">
+      <div><strong class="dot dot-orb"></strong> Click glowing orbs</div>
+      <div><strong class="dot dot-decoy"></strong> Never click red decoys</div>
+      <div><strong class="dot dot-streak"></strong> Streaks multiply your score</div>
+    </div>
+    <div class="leaderboard-card">
+      <h2>🏆 Booth Leaderboard</h2>
+      <ol id="leaderboard-start" class="leaderboard"></ol>
+      <p class="leaderboard-empty hidden">No scores yet — be the first name on the skyline.</p>
+    </div>
+  </section>
+
+  <!-- Pause overlay -->
+  <section id="screen-pause" class="screen hidden">
+    <h2 class="pause-title">PAUSED</h2>
+    <p class="tagline">The sky is holding still for you.</p>
+    <button id="btn-resume" type="button" class="btn-primary">▶&nbsp; RESUME</button>
+  </section>
+
+  <!-- Score screen -->
+  <section id="screen-end" class="screen hidden">
+    <p class="eyebrow">TIME! YOUR SKYLINE RANK</p>
+    <div id="end-rank">ROOKIE</div>
+    <div id="end-score">0</div>
+    <div class="stat-grid">
+      <div class="stat"><span id="stat-accuracy">—</span><label>Accuracy</label></div>
+      <div class="stat"><span id="stat-reaction">—</span><label>Avg reaction</label></div>
+      <div class="stat"><span id="stat-orbs">—</span><label>Orbs hit</label></div>
+      <div class="stat"><span id="stat-streak">—</span><label>Best streak</label></div>
+    </div>
+    <form id="initials-form" autocomplete="off">
+      <label for="initials">Put your initials on the skyline</label>
+      <div class="initials-row">
+        <input id="initials" name="initials" type="text" maxlength="3" minlength="1"
+               pattern="[A-Za-z0-9]{1,3}" placeholder="ACE" aria-label="Your initials, up to 3 letters">
+        <button id="btn-save-score" type="submit" class="btn-secondary">SAVE SCORE</button>
+      </div>
+      <p id="save-note" class="save-note hidden">Saved. The next player has a target now.</p>
+    </form>
+    <div class="leaderboard-card">
+      <h2>🏆 Booth Leaderboard</h2>
+      <ol id="leaderboard-end" class="leaderboard"></ol>
+    </div>
+    <button id="btn-again" type="button" class="btn-primary pulse">↻&nbsp; PLAY AGAIN</button>
+    <p class="auto-reset-note">Returning to the attract screen in <span id="reset-countdown">30</span>s…</p>
+  </section>
+
+  <div id="flash" aria-hidden="true"></div>
+</main>
+<script src="js/game.js"></script>
+</body>
+</html>
